@@ -5,8 +5,8 @@ import pandas as pd
 import streamlit as st
 import model as m
 
-st.set_page_config(page_title="Simulasi Kendaraan dan Kepadatan Lalu Lintas", page_icon="🚗", layout="wide")
-st.title("🚗 Simulasi Sistem Dinamik Kendaraan Bermotor dan Kepadatan Lalu Lintas")
+st.set_page_config(page_title="Simulasi Kendaraan dan Kepadatan Lalu Lintas", layout="wide")
+st.title("Simulasi Sistem Dinamik Kendaraan Bermotor dan Kepadatan Lalu Lintas")
 st.caption("Model stock-flow: kendaraan, panjang jalan, indeks kepadatan (CI), dan kecepatan (fungsi BPR).")
 
 if os.path.exists("params.json"):
