@@ -1,11 +1,12 @@
 import json, os
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import pandas as pd
 import streamlit as st
 import model as m
 
-st.set_page_config(page_title="Simulasi Kendaraan dan Kepadatan Lalu Lintas", layout="wide")
-st.title("Simulasi Sistem Dinamik Kendaraan Bermotor dan Kepadatan Lalu Lintas")
+st.set_page_config(page_title="Simulasi Kendaraan dan Kepadatan Lalu Lintas", page_icon="🚗", layout="wide")
+st.title("🚗 Simulasi Sistem Dinamik Kendaraan Bermotor dan Kepadatan Lalu Lintas")
 st.caption("Model stock-flow: kendaraan, panjang jalan, indeks kepadatan (CI), dan kecepatan (fungsi BPR).")
 
 if os.path.exists("params.json"):
@@ -46,6 +47,8 @@ for a, col, title in zip(ax, ["V", "CI", "kecepatan"], ["Kendaraan (unit)", "Ind
     a.plot(base.tahun, base[col], "k--", label="Baseline")
     a.plot(scn.tahun, scn[col], "k-", label="Skenario")
     a.set_title(title); a.grid(True)
+    a.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
+    a.tick_params(axis='x', labelsize=8)
 if "V" in data.columns or "kendaraan" in data.columns:
     ax[0].plot(data.tahun, data.kendaraan, "ko", ms=4, label="Data")
 ax[0].legend(fontsize=7)
